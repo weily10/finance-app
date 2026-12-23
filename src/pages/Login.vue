@@ -29,6 +29,8 @@ async function login() {
     store.iconColor = 'text-green-500'
     loading.value = false
   }).catch((e) => {
+    console.log(e);
+
     store.message = e.response.data.error
     store.showModal = true
     store.icon = 'warning'
@@ -61,7 +63,16 @@ async function login() {
           </form>
           <div class="flex justify-center  ">
             <p class="mt-3 text-sm text-gray-400 text-center">New user? <span
-                class="text-purple-700 font-bold cursor-pointer" @click="router.push({ name: 'Register' })">Sign Up</span>
+                class="text-purple-700 font-bold cursor-pointer" @click="router.push({ name: 'Register' })">Sign
+                Up</span>
+            </p>
+
+          </div>
+          <div class="flex justify-center  ">
+            <p class="mt-3 text-sm text-gray-400 text-center">
+              Forgot password? change <span class="text-purple-700 font-bold cursor-pointer"
+                @click="router.push({ name: 'ForgotPass' })">here
+              </span>
             </p>
           </div>
         </div>

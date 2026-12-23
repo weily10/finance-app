@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import Home from "../pages/Home.vue";
 import Login from "../pages/Login.vue";
 import Register from "../pages/Register.vue";
+import ForgotPass from "../pages/ForgotPass.vue"
 import axios from "axios";
 import { useUserStore } from "../store/user"
 
@@ -24,6 +25,11 @@ const routes = [
     name: "Register",
     component: Register,
   },
+  {
+    path: "/forgot-pass",
+    name: "ForgotPass",
+    component: ForgotPass
+  }
 ];
 
 const history = createWebHistory();

@@ -18,7 +18,7 @@ function logout() {
 
 <template>
   <div class="w-full fixed bg-white   border-b-1 border-gray-200 z-6"
-    v-show="route.name != 'Login' && route.name != 'Register'">
+    v-show="route.name != 'Login' && route.name != 'Register' && route.name != 'ForgotPass'" >
     <div class="flex justify-between p-3">
       <div class="text-2xl font-bold text-purple-700">
         FFS
