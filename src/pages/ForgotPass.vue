@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed, reactive } from "vue";
+import { ref, reactive } from "vue";
 import Input from "../components/inputs/Input.vue";
 import Button from "../components/buttons/Button.vue";
 import axios from "axios";
