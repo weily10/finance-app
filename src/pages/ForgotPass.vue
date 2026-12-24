@@ -19,7 +19,7 @@ async function confirm() {
   const url = `${baseUrl}/api/auth/change-password`;
   axios
     .post(url, request)
-    .then((res) => {
+    .then(() => {
       store.message = "Sign in successful";
       store.showModal = true;
       store.icon = "check";
