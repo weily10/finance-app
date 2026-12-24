@@ -2,9 +2,9 @@ import { createRouter, createWebHistory } from "vue-router";
 import Home from "../pages/Home.vue";
 import Login from "../pages/Login.vue";
 import Register from "../pages/Register.vue";
-import ForgotPass from "../pages/ForgotPass.vue"
+import ForgotPass from "../pages/ForgotPass.vue";
 import axios from "axios";
-import { useUserStore } from "../store/user"
+import { useUserStore } from "../store/user";
 
 const routes = [
   {
@@ -28,8 +28,8 @@ const routes = [
   {
     path: "/forgot-pass",
     name: "ForgotPass",
-    component: ForgotPass
-  }
+    component: ForgotPass,
+  },
 ];
 
 const history = createWebHistory();
@@ -39,18 +39,17 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, _from, next) => {
-
   const token = sessionStorage.getItem("token");
   const baseUrl = import.meta.env.VITE_API_BASE_URL;
-  const url = `${baseUrl}/api/me`;
+  const url = `${baseUrl}/api/auth/me`;
   const userStore = useUserStore();
 
   if (token) {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     try {
       const res = await axios.get(url);
-      userStore.setUser(res.data)
-      next()
+      userStore.setUser(res.data);
+      next();
     } catch (error) {
       console.error("Invalid or expired token:", error);
       sessionStorage.removeItem("token");
@@ -67,7 +66,6 @@ router.beforeEach(async (to, _from, next) => {
       next();
     }
   }
-
 });
 
 export default router;
